@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить Читателя</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h2>Добавить нового читателя</h2>
+    <form action="#" th:action="@{/members/add}" th:object="${member}" method="post">
+        <div class="form-group">
+            <label for="firstName">Имя:</label>
+            <input type="text" id="firstName" th:field="*{firstName}" required>
+            <div th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}" class="error"></div>
+        </div>
+        <div class="form-group">
+            <label for="lastName">Фамилия:</label>
+            <input type="text" id="lastName" th:field="*{lastName}" required>
+            <div th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}" class="error"></div>
+        </div>
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" th:field="*{email}" required>
+            <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="error"></div>
+        </div>
+        <div class="form-group">
+            <label for="phone">Телефон:</label>
+            <input type="text" id="phone" th:field="*{phone}">
+            <div th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}" class="error"></div>
+        </div>
+        <div class="form-group">
+            <label for="address">Адрес:</label>
+            <textarea id="address" th:field="*{address}"></textarea>
+            <div th:if="${#fields.hasErrors('address')}" th:errors="*{address}" class="error"></div>
+        </div>
+        <input type="submit" value="Сохранить">
+    </form>
+    <a class="btn" th:href="@{/members}">Отмена</a>
+</div>
+</body>
+</html>

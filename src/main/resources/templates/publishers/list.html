@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Список Издательств</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h2>Список Издательств</h2>
+    <a class="btn" th:href="@{/publishers/add}">Добавить Издательство</a>
+    <a class="btn" th:href="@{/}">На главную</a>
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Адрес</th>
+            <th>Действия</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="publisher : ${publishers}">
+            <td th:text="${publisher.id}"></td>
+            <td th:text="${publisher.name}"></td>
+            <td th:text="${publisher.address}"></td>
+            <td>
+                <a class="btn" th:href="@{/publishers/edit/{id}(id=${publisher.id})}">Редактировать</a>
+                <a class="btn btn-danger" th:href="@{/publishers/delete/{id}(id=${publisher.id})}">Удалить</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

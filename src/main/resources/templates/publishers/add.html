@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить Издательство</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h2>Добавить новое издательство</h2>
+    <form action="#" th:action="@{/publishers/add}" th:object="${publisher}" method="post">
+        <div class="form-group">
+            <label for="name">Название:</label>
+            <input type="text" id="name" th:field="*{name}" required>
+            <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="error"></div>
+        </div>
+        <div class="form-group">
+            <label for="address">Адрес:</label>
+            <textarea id="address" th:field="*{address}"></textarea>
+            <div th:if="${#fields.hasErrors('address')}" th:errors="*{address}" class="error"></div>
+        </div>
+        <input type="submit" value="Сохранить">
+    </form>
+    <a class="btn" th:href="@{/publishers}">Отмена</a>
+</div>
+</body>
+</html>

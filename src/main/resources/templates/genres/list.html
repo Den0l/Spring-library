@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Список Жанров</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h2>Список Жанров</h2>
+    <a class="btn" th:href="@{/genres/add}">Добавить Жанр</a>
+    <a class="btn" th:href="@{/}">На главную</a>
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Действия</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="genre : ${genres}">
+            <td th:text="${genre.id}"></td>
+            <td th:text="${genre.name}"></td>
+            <td>
+                <a class="btn" th:href="@{/genres/edit/{id}(id=${genre.id})}">Редактировать</a>
+                <a class="btn btn-danger" th:href="@{/genres/delete/{id}(id=${genre.id})}">Удалить</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

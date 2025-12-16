@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Список Выдач</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h2>Список Выдач книг</h2>
+    <a class="btn" th:href="@{/loans/add}">Добавить Выдачу</a>
+    <a class="btn" th:href="@{/}">На главную</a>
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Книга</th>
+            <th>Читатель</th>
+            <th>Дата выдачи</th>
+            <th>Срок возврата</th>
+            <th>Дата возврата</th>
+            <th>Сотрудник</th>
+            <th>Действия</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="loan : ${loans}">
+            <td th:text="${loan.id}"></td>
+            <td th:text="${loan.book?.title}"></td>
+            <td th:text="${loan.member?.firstName + ' ' + loan.member?.lastName}"></td>
+            <td th:text="${loan.loanDate}"></td>
+            <td th:text="${loan.dueDate}"></td>
+            <td th:text="${loan.returnDate}"></td>
+            <td th:text="${loan.employee?.firstName + ' ' + loan.employee?.lastName}"></td>
+            <td>
+                <a class="btn" th:href="@{/loans/edit/{id}(id=${loan.id})}">Редактировать</a>
+                <a class="btn btn-danger" th:href="@{/loans/delete/{id}(id=${loan.id})}">Удалить</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

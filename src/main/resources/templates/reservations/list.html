@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Список Бронирований</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h2>Список Бронирований книг</h2>
+    <a class="btn" th:href="@{/reservations/add}">Добавить Бронирование</a>
+    <a class="btn" th:href="@{/}">На главную</a>
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Книга</th>
+            <th>Читатель</th>
+            <th>Дата бронирования</th>
+            <th>Срок действия</th>
+            <th>Статус</th>
+            <th>Действия</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="reservation : ${reservations}">
+            <td th:text="${reservation.id}"></td>
+            <td th:text="${reservation.book?.title}"></td>
+            <td th:text="${reservation.member?.firstName + ' ' + reservation.member?.lastName}"></td>
+            <td th:text="${reservation.reservationDate}"></td>
+            <td th:text="${reservation.expiryDate}"></td>
+            <td th:text="${reservation.status}"></td>
+            <td>
+                <a class="btn" th:href="@{/reservations/edit/{id}(id=${reservation.id})}">Редактировать</a>
+                <a class="btn btn-danger" th:href="@{/reservations/delete/{id}(id=${reservation.id})}">Удалить</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

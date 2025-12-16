@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактировать Жанр</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h2>Редактировать жанр</h2>
+    <form action="#" th:action="@{/genres/edit/{id}(id=${genre.id})}" th:object="${genre}" method="post">
+        <div class="form-group">
+            <label for="name">Название:</label>
+            <input type="text" id="name" th:field="*{name}" required>
+            <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="error"></div>
+        </div>
+        <input type="submit" value="Обновить">
+    </form>
+    <a class="btn" th:href="@{/genres}">Отмена</a>
+</div>
+</body>
+</html>
